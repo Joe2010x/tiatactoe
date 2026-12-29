@@ -5,7 +5,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk --no-cache upgrade && apk add --no-cache tini \
  && adduser -D -H -u 10001 app
 COPY --from=build /app/build /www
